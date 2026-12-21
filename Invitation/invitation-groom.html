@@ -4,52 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Groom's Invitation · Neeraj &amp; Somya</title>
-<meta name="theme-color" content="#F9F5FD">
+<meta name="theme-color" content="#F3E7D6">
 
 <!-- Premium Google Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel+Decorative:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Montserrat:wght@200;300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cinzel+Decorative:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Montserrat:wght@200;300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 
 <style>
 /* ==========================================================================
-   1. COLOR HARMONY: LIGHT ETHEREAL ROYALS + NATURE GREENERY
-   Lavender White · Baby Pink · Light Peach · Sky Blue · Lush Sage & Gold
+   1. COLOR HARMONY: IVORY · MAROON · ANTIQUE GOLD
+   Groom's royal farman — warm paper, one wedding red, one metal
    ========================================================================== */
 :root {
-  --lavender-mist: #F9F5FD;
-  --lavender-soft: #EFE6FA;
-  --baby-pink:     #FFF0F5;
-  --blush-rose:    #FADEE8;
-  --rose-accent:   #D47A97;
-  --rose-deep:     #943B58;
-  --peach-cream:   #FFF5EE;
-  --peach-glow:    #FDE8D8;
-  --sky-light:     #F2F7FD;
-  --sky-soft:      #E4EFFC;
-  --pure-white:    #FFFFFF;
-  --card-bg:       rgba(255, 255, 255, 0.95);
+  --ivory:         #FBF6EE;
+  --ivory-deep:    #F3E6D4;
+  --page:          #F3E7D6;
+  --parchment:     #F8F1E4;
+  --card-bg:       #FFFDF8;
+  --maroon:        #7A1F32;
+  --maroon-deep:   #4E1220;
+  --maroon-soft:   rgba(122, 31, 50, 0.14);
+  --gold-pure:     #A7843F;
+  --gold-line:     #C6A15B;
+  --gold-bright:   #F0DDB4;
+  --gold-deep:     #8A6830;
 
-  /* Lush Botanical Greenery */
-  --leaf-emerald:  #2B5435;
-  --leaf-sage:     #4D7A58;
-  --leaf-olive:    #6E9A77;
-  --leaf-mint:     #A5C8AD;
-  --leaf-soft:     #D8E8DC;
+  --gold-foil:     linear-gradient(135deg, #8A6830 0%, #C6A15B 45%, #E7D3A1 70%, #A7843F 100%);
 
-  /* Royal Metallics */
-  --gold-foil:     linear-gradient(135deg, #8F661E 0%, #D4AF37 25%, #FFF0C2 50%, #DFB85C 75%, #8F661E 100%);
-  --gold-pure:     #D4AF37;
-  --gold-light:    #F7E9C4;
-  --gold-deep:     #8C661E;
-
-  /* Typography Colors */
-  --text-dark:     #2B2130;
-  --text-medium:   #5C4E63;
-  --text-light:    #8D8094;
+  --text-dark:     #2A1814;
+  --text-medium:   #5C463C;
+  --text-light:    #8A7368;
 
   /* Fonts */
-  --font-script:   'Alex Brush', cursive;
+  --font-script:   'Pinyon Script', cursive;
   --font-serif:    'Cormorant Garamond', Georgia, serif;
   --font-royal:    'Cinzel Decorative', Georgia, serif;
   --font-heading:  'Playfair Display', Georgia, serif;
@@ -63,19 +51,15 @@
 
 html {
   scroll-behavior: smooth;
-  background: var(--lavender-mist);
+  background: var(--page);
   overflow-x: hidden;
 }
 
 body {
-  background: linear-gradient(180deg,
-    #F9F5FD 0%,
-    #FFF0F5 16%,
-    #FFF5EE 36%,
-    #F2F7FD 58%,
-    #F8F4FD 80%,
-    #FFF0F5 100%
-  );
+  background:
+    radial-gradient(ellipse 85% 38% at 50% 0%, rgba(122, 31, 50, 0.16), transparent 58%),
+    radial-gradient(ellipse 70% 28% at 50% 100%, rgba(167, 132, 63, 0.16), transparent 70%),
+    var(--page);
   color: var(--text-dark);
   font-family: var(--font-serif);
   font-size: 19px;
@@ -91,25 +75,16 @@ body {
 body::before {
   content: "";
   position: fixed; inset: 0; z-index: 1; pointer-events: none;
-  background-image: radial-gradient(rgba(212,175,55,0.08) 1.2px, transparent 1.2px);
-  background-size: 32px 32px;
+  background-image: radial-gradient(rgba(167, 132, 63, 0.18) 1px, transparent 1px);
+  background-size: 34px 34px;
 }
 
-/* Gold Text Utility */
+/* Couple names — maroon script, readable on ivory */
 .gold-text {
-  background: var(--gold-foil);
-  -webkit-background-clip: text; background-clip: text;
-  color: transparent; -webkit-text-fill-color: transparent;
+  color: var(--maroon);
   display: inline-block;
-  padding: 4px 8px 14px;
-  line-height: 1.2;
-}
-
-.rose-gold-text {
-  background: linear-gradient(135deg, #B76E79 0%, #E8B4B8 35%, #FFF0F2 50%, #D88E9B 75%, #8B4350 100%);
-  -webkit-background-clip: text; background-clip: text;
-  color: transparent; -webkit-text-fill-color: transparent;
-  display: inline-block;
+  padding: 0 6px 6px;
+  line-height: 1.05;
 }
 
 /* Main Container — Strictly Centered on all screen widths */
@@ -135,7 +110,7 @@ body::before {
   top: 0; left: 0;
   width: 100vw; height: 100vh;
   z-index: 999999;
-  background: radial-gradient(circle at 50% 40%, #FFFDF9 0%, #FAF3FC 45%, #F2E4F7 80%, #E8D5F0 100%);
+  background: radial-gradient(circle at 50% 38%, #FFFDF8 0%, #FBF6EE 46%, #F3E6D4 78%, #E7D3C4 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -182,7 +157,7 @@ body::before {
   display: flex;
   flex-direction: column;
   align-items: center;
-  filter: drop-shadow(0 22px 50px rgba(90, 50, 110, 0.28));
+  filter: drop-shadow(0 22px 50px rgba(78, 18, 32, 0.28));
   user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
@@ -193,11 +168,11 @@ body::before {
   height: 32px;
   width: 106%;
   background: linear-gradient(180deg,
-    #FFF5D6 0%,
-    #E6BE53 25%,
-    #AA8022 55%,
-    #DFB85C 80%,
-    #664A10 100%
+    #F0DDB4 0%,
+    #C6A15B 25%,
+    #8A6830 55%,
+    #A7843F 80%,
+    #5C4316 100%
   );
   border-radius: 16px;
   box-shadow: 0 5px 15px rgba(60, 35, 10, 0.4), inset 0 2px 2px rgba(255,255,255,0.8);
@@ -211,7 +186,7 @@ body::before {
 
 .rod-knob {
   width: 26px; height: 26px;
-  background: radial-gradient(circle at 35% 35%, #FFF2D1 0%, #D4AF37 50%, #6B4912 100%);
+  background: radial-gradient(circle at 35% 35%, #F0DDB4 0%, #A7843F 50%, #5C4316 100%);
   border-radius: 50%;
   box-shadow: 0 3px 8px rgba(0,0,0,0.4), inset 0 2px 3px rgba(255,255,255,0.9);
 }
@@ -222,14 +197,14 @@ body::before {
   width: 100%;
   height: 66px; /* Closed cylindrical scroll */
   background: linear-gradient(180deg,
-    #D4AF37 0%,
-    #FBF3E0 15%,
+    #A7843F 0%,
+    #FBF6EE 15%,
     #FFFDF8 45%,
-    #F5E8CE 75%,
-    #BF9230 100%
+    #F3E6D4 75%,
+    #8A6830 100%
   );
-  border-left: 2px solid #C8A360;
-  border-right: 2px solid #C8A360;
+  border-left: 2px solid #C6A15B;
+  border-right: 2px solid #C6A15B;
   box-shadow: inset 0 0 25px rgba(189, 154, 88, 0.35), 0 10px 25px rgba(50, 30, 60, 0.18);
   display: flex;
   flex-direction: column;
@@ -259,7 +234,7 @@ body::before {
 .scroll-inner-frame {
   width: 100%;
   height: 100%;
-  border: 1px solid rgba(212, 175, 55, 0.4);
+  border: 1px solid rgba(167, 132, 63, 0.45);
   border-radius: 12px;
   padding: 20px 16px;
   box-sizing: border-box;
@@ -267,14 +242,15 @@ body::before {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(circle at center, rgba(255,255,255,0.95), rgba(255,253,248,0.85));
+  background: radial-gradient(circle at 50% 18%, #FFFDF8 0%, var(--parchment) 78%);
+  box-shadow: inset 0 0 0 4px rgba(122, 31, 50, 0.12);
 }
 
 .scroll-inner-invocation {
   font-family: var(--font-royal);
   font-size: 13px;
   letter-spacing: 0.32em;
-  color: var(--leaf-sage);
+  color: var(--maroon);
   text-transform: uppercase;
   font-weight: 600;
   margin-bottom: 4px;
@@ -288,14 +264,11 @@ body::before {
 
 .scroll-inner-names {
   font-family: var(--font-script);
-  font-size: clamp(42px, 8.5vw, 60px);
-  line-height: 1.25;
-  padding: 4px 10px 12px;
-  background: var(--gold-foil);
-  -webkit-background-clip: text; background-clip: text;
-  color: transparent; -webkit-text-fill-color: transparent;
-  margin: 4px 0 6px;
-  text-shadow: 0 2px 4px rgba(212,175,55,0.15);
+  font-size: clamp(42px, 8.5vw, 58px);
+  line-height: 1.15;
+  padding: 2px 10px 4px;
+  color: var(--maroon);
+  margin: 2px 0 4px;
 }
 
 .scroll-inner-decree-text {
@@ -320,10 +293,10 @@ body::before {
 
 .scroll-inner-btn {
   display: inline-block;
-  margin-top: 18px;
+  margin-top: 16px;
   padding: 12px 32px;
-  background: var(--gold-foil);
-  color: #2A1A05;
+  background: var(--maroon);
+  color: var(--ivory);
   font-family: var(--font-royal);
   font-size: 11px;
   letter-spacing: 0.24em;
@@ -332,12 +305,13 @@ body::before {
   border-radius: 30px;
   border: none;
   cursor: pointer;
-  box-shadow: 0 6px 18px rgba(180, 140, 50, 0.4);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 6px 18px rgba(78, 18, 32, 0.28);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
 }
 .scroll-inner-btn:hover {
+  background: var(--maroon-deep);
   transform: translateY(-2px) scale(1.04);
-  box-shadow: 0 10px 24px rgba(180, 140, 50, 0.55);
+  box-shadow: 0 10px 24px rgba(78, 18, 32, 0.38);
 }
 
 /* Crimson & Gold Royal Silk Ribbon Wrapped Around Scroll */
@@ -346,14 +320,14 @@ body::before {
   top: 50%; left: 0; right: 0;
   height: 44px;
   margin-top: -22px;
-  background: linear-gradient(180deg, #7A182E 0%, #A82442 30%, #C23354 50%, #A82442 70%, #7A182E 100%);
+  background: linear-gradient(180deg, #4E1220 0%, #7A1F32 32%, #9A3048 50%, #7A1F32 70%, #4E1220 100%);
   box-shadow: 0 4px 14px rgba(70, 10, 25, 0.45);
   z-index: 6;
   transition: opacity 0.3s ease, transform 0.4s ease;
 }
 .scroll-ribbon-sash::before, .scroll-ribbon-sash::after {
   content: ""; position: absolute; left: 0; right: 0; height: 2px;
-  background: var(--gold-foil);
+  background: var(--gold-line);
 }
 .scroll-ribbon-sash::before { top: 2px; }
 .scroll-ribbon-sash::after  { bottom: 2px; }
@@ -365,18 +339,18 @@ body::before {
   width: 96px; height: 96px;
   margin-top: -48px; margin-left: -48px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #E84D72 0%, #A31E3F 55%, #550C1D 100%);
+  background: radial-gradient(circle at 35% 30%, #9A3048 0%, #7A1F32 52%, #4E1220 100%);
   border: none;
   cursor: pointer;
-  box-shadow: 0 10px 28px rgba(85, 12, 29, 0.6), 0 0 0 4px rgba(212,175,55,0.5);
+  box-shadow: 0 10px 28px rgba(78, 18, 32, 0.55), 0 0 0 4px rgba(198, 161, 91, 0.65);
   z-index: 10;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease, opacity 0.4s ease;
   animation: sealPulse 2.8s infinite ease-in-out;
 }
 @keyframes sealPulse {
-  0%, 100% { box-shadow: 0 10px 28px rgba(85, 12, 29, 0.6), 0 0 0 4px rgba(212,175,55,0.4); }
-  50% { box-shadow: 0 14px 34px rgba(85, 12, 29, 0.75), 0 0 20px rgba(255, 220, 120, 0.75), 0 0 0 5px rgba(212,175,55,0.7); }
+  0%, 100% { box-shadow: 0 10px 28px rgba(78, 18, 32, 0.55), 0 0 0 4px rgba(198, 161, 91, 0.45); }
+  50% { box-shadow: 0 14px 34px rgba(78, 18, 32, 0.7), 0 0 20px rgba(240, 221, 180, 0.7), 0 0 0 5px rgba(198, 161, 91, 0.75); }
 }
 
 .scroll-wax-seal:hover {
@@ -387,7 +361,7 @@ body::before {
   font-family: var(--font-royal);
   font-size: 26px;
   font-weight: 700;
-  color: #FFF0C2;
+  color: var(--gold-bright);
   text-shadow: 0 2px 4px rgba(0,0,0,0.45);
   line-height: 1;
 }
@@ -398,7 +372,7 @@ body::before {
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #FFE6A8;
+  color: var(--gold-bright);
   margin-top: 3px;
   text-shadow: 0 1px 2px rgba(0,0,0,0.4);
 }
@@ -425,10 +399,12 @@ body::before {
    UNROLLED STATE: Parchment physically rolls open to display Royal Decree!
    ========================================================================== */
 #royal-scroll-screen.unrolled .scroll-parchment-sheet {
-  height: min(85vh, 500px); /* Physically unrolls open */
-  background: #FFFDF9;
-  border: 2px solid #D4AF37;
-  box-shadow: 0 25px 60px rgba(80, 45, 95, 0.25);
+  height: auto;
+  max-height: min(640px, calc(100dvh - 150px));
+  overflow: auto;
+  background: var(--card-bg);
+  border: 2px solid var(--gold-line);
+  box-shadow: 0 25px 60px rgba(78, 18, 32, 0.22);
 }
 
 #royal-scroll-screen.unrolled .scroll-inner-announcement {
@@ -467,12 +443,12 @@ body::before {
   bottom: 24px; right: 24px;
   z-index: 100;
   background: var(--card-bg);
-  border: 1px solid rgba(212, 175, 55, 0.4);
+  border: 1px solid var(--gold-line);
   padding: 10px 18px;
   border-radius: 40px;
   display: flex; align-items: center; gap: 10px;
   cursor: pointer;
-  box-shadow: 0 8px 24px rgba(100, 80, 120, 0.15);
+  box-shadow: 0 8px 24px rgba(42, 24, 20, 0.1);
   backdrop-filter: blur(10px);
   font-family: var(--font-sans);
   font-size: 11px;
@@ -483,7 +459,7 @@ body::before {
 }
 .audio-btn:hover {
   transform: scale(1.04);
-  box-shadow: 0 10px 28px rgba(100, 80, 120, 0.22);
+  box-shadow: 0 10px 28px rgba(42, 24, 20, 0.16);
 }
 .music-bars {
   display: flex; align-items: flex-end; gap: 2.5px;
@@ -538,15 +514,18 @@ body::before {
   max-width: min(100%, 760px);
   min-width: 0;
   margin: 0 auto;
-  background: var(--card-bg);
-  backdrop-filter: blur(14px);
+  background:
+    radial-gradient(ellipse 72% 34% at 50% 22%, rgba(122, 31, 50, 0.08), transparent 68%),
+    var(--card-bg);
   border-radius: 380px 380px 24px 24px;
-  border: 1.5px solid rgba(212, 175, 55, 0.45);
+  border: 1px solid var(--gold-line);
   box-shadow:
-    0 24px 60px rgba(120, 95, 145, 0.12),
-    inset 0 0 0 8px rgba(255, 255, 255, 0.85),
-    inset 0 0 0 10px rgba(212, 175, 55, 0.18);
-  padding: 95px 36px 60px;
+    0 28px 56px rgba(78, 18, 32, 0.14),
+    inset 0 0 0 8px var(--card-bg),
+    inset 0 0 0 9px var(--gold-line),
+    inset 0 0 0 14px var(--card-bg),
+    inset 0 0 0 15px rgba(122, 31, 50, 0.55);
+  padding: 108px 48px 64px;
   box-sizing: border-box;
 }
 
@@ -555,7 +534,7 @@ body::before {
   font-size: 13px;
   letter-spacing: 0.35em;
   text-transform: uppercase;
-  color: var(--leaf-sage);
+  color: var(--maroon);
   margin-bottom: 12px;
   font-weight: 600;
 }
@@ -566,7 +545,7 @@ body::before {
   font-weight: 400;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--text-light);
+  color: var(--gold-deep);
   max-width: 420px;
   margin: 0 auto 18px;
   line-height: 1.6;
@@ -587,7 +566,7 @@ body::before {
 .script-amp {
   font-family: var(--font-script);
   font-size: 0.75em;
-  color: var(--rose-accent);
+  color: var(--gold-pure);
 }
 
 .date-ribbon {
@@ -600,8 +579,8 @@ body::before {
   text-transform: uppercase;
   color: var(--gold-deep);
   padding: 8px 24px;
-  border-top: 1px solid rgba(212, 175, 55, 0.35);
-  border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+  border-top: 1px solid rgba(167, 132, 63, 0.55);
+  border-bottom: 1px solid rgba(167, 132, 63, 0.55);
   margin-bottom: 30px;
   flex-wrap: wrap;
   justify-content: center;
@@ -613,11 +592,13 @@ body::before {
   height: 290px;
   margin: 0 auto 36px;
   border-radius: 110px 110px 18px 18px;
-  background: linear-gradient(180deg, #FAF4FD 0%, #FFF0F5 50%, #FFF5EE 100%);
-  border: 1.5px solid rgba(212, 175, 55, 0.4);
+  background:
+    radial-gradient(circle at 50% 22%, #7A3044 0%, var(--maroon-deep) 58%, #3A0E18 100%);
+  border: 1px solid var(--gold-bright);
   box-shadow:
-    inset 0 0 0 6px rgba(255,255,255,0.9),
-    0 16px 36px rgba(130, 100, 150, 0.12);
+    inset 0 0 0 7px var(--maroon-deep),
+    inset 0 0 0 8px var(--gold-line),
+    0 18px 36px rgba(78, 18, 32, 0.28);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -633,9 +614,7 @@ body::before {
 .window-monogram {
   font-family: var(--font-royal);
   font-size: 38px;
-  background: var(--gold-foil);
-  -webkit-background-clip: text; background-clip: text;
-  color: transparent; -webkit-text-fill-color: transparent;
+  color: var(--gold-bright);
   font-weight: 700;
   letter-spacing: 0.1em;
 }
@@ -645,7 +624,7 @@ body::before {
   font-size: 9px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--text-light);
+  color: rgba(240, 221, 180, 0.78);
   margin-top: 6px;
 }
 
@@ -663,33 +642,35 @@ body::before {
   gap: 8px;
   padding: 12px 26px;
   border-radius: 4px;
-  border: 1px solid var(--gold-pure);
-  background: rgba(255, 255, 255, 0.85);
-  color: var(--gold-deep);
+  border: 1px solid var(--maroon);
+  background: var(--maroon);
+  color: var(--ivory);
   font-family: var(--font-royal);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(180, 140, 50, 0.1);
-  transition: all 0.25s ease;
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgba(78, 18, 32, 0.18);
+  transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
 }
 .btn-royal-outline:hover {
-  background: var(--gold-foil);
-  color: #2A1A05;
-  box-shadow: 0 8px 20px rgba(180, 140, 50, 0.3);
+  background: var(--maroon-deep);
+  color: var(--ivory);
+  box-shadow: 0 8px 20px rgba(78, 18, 32, 0.28);
   transform: translateY(-2px);
 }
 
 .btn-flower-shower {
-  border-color: var(--rose-accent);
-  color: var(--rose-deep);
+  background: var(--card-bg);
+  border-color: var(--maroon);
+  color: var(--maroon);
 }
 .btn-flower-shower:hover {
-  background: linear-gradient(135deg, #FADEE8, #FFF0F5);
-  color: var(--rose-deep);
-  box-shadow: 0 8px 20px rgba(212, 122, 151, 0.25);
+  background: var(--ivory);
+  color: var(--maroon-deep);
+  box-shadow: 0 8px 20px rgba(78, 18, 32, 0.12);
 }
 
 /* ==========================================================================
@@ -699,12 +680,18 @@ body::before {
   width: 100%;
   max-width: 760px;
   margin: 40px auto 0;
-  background: var(--card-bg);
-  backdrop-filter: blur(14px);
-  border-radius: 20px;
-  border: 1px solid rgba(212, 175, 55, 0.3);
-  padding: 50px 36px;
-  box-shadow: 0 16px 40px rgba(110, 85, 130, 0.08);
+  background:
+    radial-gradient(ellipse 80% 28% at 50% 0%, rgba(122, 31, 50, 0.06), transparent 70%),
+    var(--card-bg);
+  border-radius: 18px;
+  border: 1px solid var(--gold-line);
+  padding: 52px 44px 44px;
+  box-shadow:
+    0 22px 48px rgba(78, 18, 32, 0.12),
+    inset 0 0 0 7px var(--card-bg),
+    inset 0 0 0 8px rgba(122, 31, 50, 0.5),
+    inset 0 0 0 12px var(--card-bg),
+    inset 0 0 0 13px rgba(198, 161, 91, 0.9);
   text-align: center;
   box-sizing: border-box;
 }
@@ -715,7 +702,7 @@ body::before {
   font-weight: 600;
   letter-spacing: 0.32em;
   text-transform: uppercase;
-  color: var(--leaf-sage);
+  color: var(--maroon);
   margin-bottom: 10px;
 }
 
@@ -744,23 +731,28 @@ body::before {
 
 /* Formal Invitation Patrika Section */
 .invitation-body-verse {
-  font-size: 20px;
+  font-size: 21px;
   font-style: italic;
-  color: var(--text-medium);
-  line-height: 1.9;
+  color: var(--text-dark);
+  line-height: 1.85;
   max-width: 620px;
   margin: 0 auto 24px;
+  padding: 22px 26px 18px;
+  background: var(--parchment);
+  border-radius: 14px;
+  border: 1px solid rgba(198, 161, 91, 0.55);
+  box-shadow: inset 0 0 0 4px var(--parchment), inset 0 0 0 5px rgba(122, 31, 50, 0.18);
 }
 
 .hosts-signatures {
   margin-top: 30px;
   padding-top: 24px;
-  border-top: 1px dashed rgba(212, 175, 55, 0.4);
+  border-top: 1px dashed rgba(167, 132, 63, 0.55);
   font-family: var(--font-royal);
   font-size: 12px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--text-light);
+  color: var(--maroon);
 }
 
 /* The Bride & Groom Grid */
@@ -779,25 +771,29 @@ body::before {
 }
 
 .person-card {
-  padding: 30px 20px;
+  padding: 34px 20px 28px;
   border-radius: 160px 160px 18px 18px;
-  background: linear-gradient(180deg, rgba(254, 250, 253, 0.9) 0%, rgba(255, 255, 255, 0.7) 100%);
-  border: 1px solid rgba(212, 175, 55, 0.35);
-  box-shadow: inset 0 0 0 5px rgba(255,255,255,0.8), 0 10px 24px rgba(100, 75, 120, 0.06);
+  background: linear-gradient(180deg, #FFFCF7 0%, var(--parchment) 100%);
+  border: 1px solid var(--gold-line);
+  box-shadow:
+    inset 0 0 0 6px #FFFCF7,
+    inset 0 0 0 7px rgba(122, 31, 50, 0.4);
 }
 
 .person-avatar {
-  width: 120px; height: 120px;
+  width: 112px; height: 112px;
   margin: 0 auto 16px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #FFF0F5, #FFF5EE);
-  border: 1.5px solid var(--gold-pure);
+  background: radial-gradient(circle at 50% 30%, #7A3044, var(--maroon-deep) 70%);
+  border: 1.5px solid var(--gold-bright);
   display: flex; align-items: center; justify-content: center;
   font-family: var(--font-royal);
-  font-size: 26px;
+  font-size: 28px;
   font-weight: 700;
-  color: var(--gold-deep);
-  box-shadow: 0 8px 20px rgba(150, 120, 170, 0.12);
+  color: var(--gold-bright);
+  box-shadow:
+    0 0 0 6px var(--parchment),
+    0 0 0 7px var(--gold-line);
 }
 
 .person-role {
@@ -805,7 +801,7 @@ body::before {
   font-size: 10px;
   letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: var(--rose-accent);
+  color: var(--maroon);
   margin-bottom: 6px;
 }
 
@@ -813,13 +809,18 @@ body::before {
   font-family: var(--font-heading);
   font-size: 26px;
   color: var(--text-dark);
-  margin-bottom: 8px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  background-image: linear-gradient(var(--gold-line), var(--gold-line));
+  background-size: 54px 1px;
+  background-repeat: no-repeat;
+  background-position: center bottom;
 }
 
 .person-parents {
-  font-size: 15px;
-  color: var(--text-light);
-  line-height: 1.5;
+  font-size: 16px;
+  color: var(--text-medium);
+  line-height: 1.55;
 }
 
 .ampersand-divider {
@@ -844,9 +845,10 @@ body::before {
 }
 
 .event-item {
-  padding: 26px 16px;
+  padding: 30px 16px 20px;
   border-radius: 16px;
-  border: 1px solid rgba(212, 175, 55, 0.3);
+  background: linear-gradient(180deg, #FFFCF7 0%, var(--parchment) 100%);
+  border: 1px solid var(--gold-line);
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -855,33 +857,31 @@ body::before {
   transition: transform 0.25s ease, box-shadow 0.25s ease;
   position: relative;
   overflow: hidden;
+  box-shadow: inset 0 0 0 4px #FFFCF7, inset 0 0 0 5px rgba(198, 161, 91, 0.55);
+}
+.event-item::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--gold-line), var(--maroon) 50%, var(--gold-line));
 }
 .event-item:hover {
   transform: translateY(-4px);
-  box-shadow: 0 16px 36px rgba(100, 80, 120, 0.12);
-}
-
-/* Distinct pastel palettes for each event */
-.event-item.haldi {
-  background: linear-gradient(180deg, #FFFDF0 0%, #FFF9E6 100%);
-  border-color: rgba(245, 200, 70, 0.4);
-}
-.event-item.sangeet {
-  background: linear-gradient(180deg, #F3FAF5 0%, #E8F5EC 100%);
-  border-color: rgba(110, 180, 130, 0.4);
-}
-.event-item.wedding {
-  background: linear-gradient(180deg, #FFF0F5 0%, #FDE8EF 100%);
-  border-color: rgba(212, 122, 151, 0.4);
-}
-.event-item.reception {
-  background: linear-gradient(180deg, #F8F4FD 0%, #EFE6FA 100%);
-  border-color: rgba(180, 150, 220, 0.4);
+  box-shadow: 0 16px 36px rgba(78, 18, 32, 0.14);
 }
 
 .event-icon {
-  font-size: 26px;
-  margin-bottom: 10px;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 12px;
+  border-radius: 50%;
+  background: var(--maroon);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  box-shadow: 0 6px 14px rgba(78, 18, 32, 0.2);
 }
 
 .event-title {
@@ -917,8 +917,9 @@ body::before {
   text-transform: uppercase;
   padding: 5px 12px;
   border-radius: 20px;
-  background: rgba(255, 255, 255, 0.9);
-  color: var(--text-dark);
+  background: var(--card-bg);
+  color: var(--maroon);
+  border: 1px solid rgba(122, 31, 50, 0.2);
   box-shadow: 0 2px 6px rgba(0,0,0,0.05);
   white-space: nowrap;
 }
@@ -935,12 +936,14 @@ body::before {
 }
 
 .timer-box {
-  background: linear-gradient(180deg, #FFFFFF 0%, #FAF6FC 100%);
-  border: 1.5px solid rgba(212, 175, 55, 0.4);
+  background: radial-gradient(circle at 50% 20%, #6B2436, var(--maroon-deep) 70%);
+  border: 1px solid var(--gold-line);
   border-radius: 14px;
   padding: 18px 16px;
   min-width: 90px;
-  box-shadow: 0 8px 20px rgba(110, 85, 130, 0.08);
+  box-shadow:
+    inset 0 0 0 4px var(--maroon-deep),
+    inset 0 0 0 5px rgba(198, 161, 91, 0.75);
   text-align: center;
 }
 
@@ -948,9 +951,7 @@ body::before {
   font-family: var(--font-heading);
   font-size: 38px;
   line-height: 1;
-  background: var(--gold-foil);
-  -webkit-background-clip: text; background-clip: text;
-  color: transparent; -webkit-text-fill-color: transparent;
+  color: var(--gold-bright);
   font-weight: 600;
 }
 
@@ -959,7 +960,7 @@ body::before {
   font-size: 10px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--text-light);
+  color: rgba(240, 221, 180, 0.78);
   margin-top: 6px;
 }
 
@@ -968,16 +969,17 @@ body::before {
    ========================================================================== */
 .venue-details-box {
   margin: 20px 0;
-  padding: 24px;
-  background: rgba(255, 255, 255, 0.85);
-  border-radius: 12px;
-  border: 1px dashed rgba(212, 175, 55, 0.4);
+  padding: 26px 22px;
+  background: var(--parchment);
+  border-radius: 14px;
+  border: 1px solid var(--gold-line);
+  box-shadow: inset 0 0 0 5px var(--parchment), inset 0 0 0 6px rgba(122, 31, 50, 0.28);
 }
 
 .venue-name {
   font-family: var(--font-heading);
   font-size: 24px;
-  color: var(--text-dark);
+  color: var(--maroon);
   margin-bottom: 6px;
 }
 
@@ -1008,7 +1010,7 @@ footer {
 .footer-logo {
   font-family: var(--font-royal);
   font-size: 28px;
-  color: var(--gold-deep);
+  color: var(--maroon);
   margin-bottom: 6px;
 }
 
@@ -1030,6 +1032,16 @@ footer {
 
 /* Mobile Responsive Refinements (kept at end of stylesheet to win cascade) */
 @media (max-width: 640px) {
+  .scroll-ceremonial-tag {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    gap: 8px;
+  }
+  .scroll-inner-announcement { padding: 16px 12px; }
+  .scroll-inner-frame { padding: 14px 12px; }
+  .scroll-inner-names { font-size: 42px; }
+  .scroll-inner-decree-text { font-size: 15px; line-height: 1.55; }
+  .scroll-inner-btn { margin-top: 12px; }
   .main-wrapper {
     padding: 0 12px 60px;
   }
@@ -1076,7 +1088,14 @@ footer {
     text-align: center;
   }
   .section-block {
-    padding: 36px 20px;
+    padding: 42px 26px 34px;
+  }
+  .palace-archway {
+    padding: 92px 30px 40px;
+  }
+  .invitation-body-verse {
+    padding: 16px 14px 12px;
+    font-size: 18px;
   }
 }
 </style>
@@ -1108,9 +1127,9 @@ footer {
           <div class="scroll-inner-crest">✦ ⚜ ✦</div>
           <div class="scroll-inner-names">Neeraj &amp; Somya</div>
           <div class="scroll-inner-decree-text">
-            With the blessings of Mrs. Meenakshi &amp; Mr. Suresh Verma, we cordially invite you to the wedding of our beloved son.
+            With the blessings of<br>Late Mr. Narendra Singh Negi<br>&amp; Mrs. Anusuya Negi,<br>we cordially invite you to the wedding of our beloved son.
           </div>
-          <div class="scroll-inner-date">Saturday, 14th February 2026 · New Delhi</div>
+          <div class="scroll-inner-date">Sunday, 24th January 2027 · Sagar</div>
           <button class="scroll-inner-btn" id="enterWeddingBtn">Enter Celebration ✦</button>
         </div>
       </div>
@@ -1152,29 +1171,29 @@ footer {
   <header class="hero-wrapper">
     <!-- Delicate Top Garland SVG -->
     <svg class="hanging-garland" viewBox="0 0 1200 140" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M0 0 Q300 70 600 20 Q900 70 1200 0 L1200 0 L0 0 Z" fill="rgba(248, 244, 253, 0.7)"/>
-      <path d="M0 10 Q300 80 600 30 Q900 80 1200 10" stroke="#6E9A77" stroke-width="1.8" fill="none" opacity="0.6"/>
+      <path d="M0 0 Q300 70 600 20 Q900 70 1200 0 L1200 0 L0 0 Z" fill="rgba(251, 246, 238, 0.55)"/>
+      <path d="M0 10 Q300 80 600 30 Q900 80 1200 10" stroke="#A7843F" stroke-width="1.8" fill="none" opacity="0.7"/>
       <!-- Leaves -->
-      <ellipse cx="140" cy="42" rx="15" ry="7" fill="#4D7A58" opacity="0.45" transform="rotate(-25 140 42)"/>
-      <ellipse cx="270" cy="56" rx="16" ry="8" fill="#6E9A77" opacity="0.4" transform="rotate(20 270 56)"/>
-      <ellipse cx="440" cy="38" rx="15" ry="7" fill="#A5C8AD" opacity="0.5" transform="rotate(-15 440 38)"/>
-      <ellipse cx="600" cy="32" rx="16" ry="8" fill="#4D7A58" opacity="0.4" transform="rotate(10 600 32)"/>
-      <ellipse cx="760" cy="52" rx="15" ry="7" fill="#6E9A77" opacity="0.45" transform="rotate(-20 760 52)"/>
-      <ellipse cx="930" cy="60" rx="16" ry="8" fill="#A5C8AD" opacity="0.4" transform="rotate(25 930 60)"/>
-      <!-- Blush Roses & Peonies -->
-      <circle cx="200" cy="46" r="13" fill="#FADEE8" opacity="0.8"/>
-      <circle cx="200" cy="46" r="6" fill="#D47A97" opacity="0.7"/>
-      <circle cx="510" cy="30" r="15" fill="#FDE8D8" opacity="0.85"/>
-      <circle cx="510" cy="30" r="7" fill="#DFB85C" opacity="0.75"/>
-      <circle cx="680" cy="30" r="14" fill="#EFE6FA" opacity="0.85"/>
-      <circle cx="680" cy="30" r="6" fill="#B76E79" opacity="0.6"/>
-      <circle cx="860" cy="54" r="14" fill="#FADEE8" opacity="0.8"/>
-      <circle cx="860" cy="54" r="6" fill="#D47A97" opacity="0.7"/>
+      <ellipse cx="140" cy="42" rx="15" ry="7" fill="#8A6830" opacity="0.45" transform="rotate(-25 140 42)"/>
+      <ellipse cx="270" cy="56" rx="16" ry="8" fill="#A7843F" opacity="0.4" transform="rotate(20 270 56)"/>
+      <ellipse cx="440" cy="38" rx="15" ry="7" fill="#C6A15B" opacity="0.5" transform="rotate(-15 440 38)"/>
+      <ellipse cx="600" cy="32" rx="16" ry="8" fill="#8A6830" opacity="0.4" transform="rotate(10 600 32)"/>
+      <ellipse cx="760" cy="52" rx="15" ry="7" fill="#A7843F" opacity="0.45" transform="rotate(-20 760 52)"/>
+      <ellipse cx="930" cy="60" rx="16" ry="8" fill="#C6A15B" opacity="0.4" transform="rotate(25 930 60)"/>
+      <!-- Maroon roses -->
+      <circle cx="200" cy="46" r="13" fill="#F3E6D4" opacity="0.9"/>
+      <circle cx="200" cy="46" r="6" fill="#7A1F32" opacity="0.85"/>
+      <circle cx="510" cy="30" r="15" fill="#F0DDB4" opacity="0.9"/>
+      <circle cx="510" cy="30" r="7" fill="#A7843F" opacity="0.85"/>
+      <circle cx="680" cy="30" r="14" fill="#FBF6EE" opacity="0.95"/>
+      <circle cx="680" cy="30" r="6" fill="#7A1F32" opacity="0.8"/>
+      <circle cx="860" cy="54" r="14" fill="#F3E6D4" opacity="0.9"/>
+      <circle cx="860" cy="54" r="6" fill="#4E1220" opacity="0.85"/>
     </svg>
 
     <div class="palace-archway">
       <div class="sacred-invocation">॥ श्री गणेशाय नमः ॥</div>
-      <div class="invitation-subtitle">The Verma Family invites you</div>
+      <div class="invitation-subtitle">The Negi Family invites you</div>
 
       <div class="couple-names-headline">
         <span class="gold-text">Neeraj</span>
@@ -1183,11 +1202,11 @@ footer {
       </div>
 
       <div class="date-ribbon">
-        <span>Saturday</span>
+        <span>Sunday</span>
         <span>•</span>
-        <span>14th February 2026</span>
+        <span>24th January 2027</span>
         <span>•</span>
-        <span>7:00 PM</span>
+        <span>1:00 PM</span>
       </div>
 
       <!-- Couple Portrait Arch Window -->
@@ -1195,7 +1214,7 @@ footer {
         <div class="couple-window-inner">
           <div class="window-monogram">N &amp; S</div>
           <div class="window-label">Groom's Invitation</div>
-          <div style="font-family: var(--font-script); font-size: 22px; color: var(--rose-accent); margin-top: 8px;">Forever Begins</div>
+          <div style="font-family: var(--font-script); font-size: 22px; color: var(--gold-bright); margin-top: 8px;">Forever Begins</div>
         </div>
       </div>
 
@@ -1218,13 +1237,13 @@ footer {
       <h2 class="section-heading">You Are Cordially Invited</h2>
       <div class="ornamental-divider">✦ ⚜ ✦</div>
       <p class="invitation-body-verse">
-        "With the divine blessings of our ancestors and boundless joy in our hearts, the Verma family cordially invites you to celebrate the auspicious wedding of our beloved son Neeraj with Somya."
+        "With the divine blessings of our ancestors and boundless joy in our hearts, the Negi family cordially invites you to celebrate the auspicious wedding of our beloved son Neeraj Singh Negi with Somya Shukla."
       </p>
-      <div style="font-family: var(--font-script); font-size: 32px; color: var(--gold-deep); margin-top: 10px;">
+      <div style="font-family: var(--font-script); font-size: 32px; color: var(--maroon); margin-top: 10px;">
         ॥ मङ्गलम् भगवान विष्णुः मङ्गलम् गरुडध्वजः ॥
       </div>
       <div class="hosts-signatures">
-        Hosted by The Verma Family · Chandigarh
+        Hosted by The Negi Family
       </div>
     </section>
 
@@ -1239,11 +1258,11 @@ footer {
         <div class="person-card">
           <div class="person-avatar">N</div>
           <div class="person-role">The Groom</div>
-          <h3 class="person-name">Neeraj Verma</h3>
+          <h3 class="person-name">Neeraj Singh Negi</h3>
           <p class="person-parents">
             Son of<br>
-            Mrs. Meenakshi &amp; Mr. Suresh Verma<br>
-            <span style="font-size: 13px; color: var(--gold-deep);">Chandigarh</span>
+            Late Mr. Narendra Singh Negi<br>
+            &amp; Mrs. Anusuya Negi
           </p>
         </div>
 
@@ -1254,11 +1273,11 @@ footer {
         <div class="person-card">
           <div class="person-avatar">S</div>
           <div class="person-role">The Bride</div>
-          <h3 class="person-name">Somya Sharma</h3>
+          <h3 class="person-name">Somya Shukla</h3>
           <p class="person-parents">
             Daughter of<br>
-            Mrs. Sunita &amp; Mr. Rajesh Sharma<br>
-            <span style="font-size: 13px; color: var(--gold-deep);">New Delhi</span>
+            Late Mr. Anil Shukla<br>
+            &amp; Mrs. Ahilya Shukla
           </p>
         </div>
       </div>
@@ -1276,10 +1295,9 @@ footer {
           <div>
             <div class="event-icon">🎶</div>
             <h3 class="event-title">Sangeet</h3>
-            <div class="event-time">23rd January<br>6:00 PM Onwards</div>
+            <div class="event-time">23rd January 2027<br>6:00 PM Onwards</div>
             <p class="event-desc">Musical performances, joyous melodies &amp; a night of celebratory dance.</p>
           </div>
-          <span class="event-attire">Attire: Indo-Western</span>
         </div>
 
         <!-- Phere -->
@@ -1287,10 +1305,9 @@ footer {
           <div>
             <div class="event-icon">🪷</div>
             <h3 class="event-title">Phere</h3>
-            <div class="event-time">24th January<br>1:00 PM Onwards</div>
+            <div class="event-time">24th January 2027<br>1:00 PM Onwards</div>
             <p class="event-desc">Baraat welcome, Vedic hymns &amp; sacred pheras around the holy fire.</p>
           </div>
-          <span class="event-attire">Attire: Royal Pastels</span>
         </div>
 
         <!-- Reception -->
@@ -1298,10 +1315,9 @@ footer {
           <div>
             <div class="event-icon">✨</div>
             <h3 class="event-title">Reception</h3>
-            <div class="event-time">24th January<br>7:00 PM Onwards</div>
+            <div class="event-time">24th January 2027<br>7:00 PM Onwards</div>
             <p class="event-desc">An evening of gourmet dining, warm blessings &amp; royal celebrations.</p>
           </div>
-          <span class="event-attire">Attire: Evening Formals</span>
         </div>
       </div>
     </section>
@@ -1335,19 +1351,18 @@ footer {
     <!-- VENUE & DIRECTIONS -->
     <section class="section-block reveal-fade">
       <div class="section-label">Venue &amp; Location</div>
-      <h2 class="section-heading">The Grand Palace</h2>
+      <h2 class="section-heading">Tulip Lawn</h2>
       <div class="ornamental-divider">✦ ⚜ ✦</div>
 
       <div class="venue-details-box">
-        <div class="venue-name">The Grand Palace Banquet &amp; Lawns</div>
+        <div class="venue-name">Hotel Deepali Regency</div>
         <div class="venue-address">
-          Near Lotus Temple, Sector 12, New Delhi — 110044<br>
-          <span style="font-size: 14px; color: var(--gold-deep);">Valet Parking &amp; Concierge Available</span>
+          Sagar, Madhya Pradesh
         </div>
       </div>
 
       <div class="venue-actions">
-        <a class="btn-royal-outline" href="https://maps.google.com" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">
+        <a class="btn-royal-outline" href="https://www.google.com/maps/search/?api=1&amp;query=Tulip%20Lawn%20Hotel%20Deepali%20Regency%20Sagar%20Madhya%20Pradesh" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">
           <span>📍</span> Open Google Maps
         </a>
         <button class="btn-royal-outline" id="copyAddressBtn">
@@ -1365,14 +1380,14 @@ footer {
         "Your presence on this blessed occasion will make our joy truly complete. We await your warm presence and blessings as we begin our new journey together."
       </p>
       <div style="font-family: var(--font-royal); font-size: 13px; color: var(--gold-deep); letter-spacing: 0.24em; margin-top: 18px; text-transform: uppercase;">
-        R.S.V.P: Mrs. Meenakshi &amp; Mr. Suresh Verma
+        R.S.V.P: Mrs. Anusuya Negi
       </div>
     </section>
   </main>
 
   <footer>
     <div class="footer-logo">N &amp; S</div>
-    <div class="footer-tagline">Neeraj &amp; Somya · 14.02.2026 · Groom's Invitation</div>
+    <div class="footer-tagline">Neeraj &amp; Somya · 24.01.2027 · Groom's Invitation</div>
     <div style="margin-top: 8px; font-size: 11px; opacity: 0.6;">Crafted with Love for a Royal Wedding</div>
   </footer>
 
@@ -1438,7 +1453,7 @@ footer {
   let hasUnrolled     = false;
 
   function burstSparkles(x, y) {
-    const colors = ['#D4AF37', '#FFF0C2', '#FADEE8', '#EFE6FA', '#FFFFFF'];
+    const colors = ['#A7843F', '#F0DDB4', '#7A1F32', '#FFFDF8', '#C6A15B'];
     for (let i = 0; i < 35; i++) {
       const sp = document.createElement('div');
       const angle = Math.random() * Math.PI * 2;
@@ -1534,7 +1549,7 @@ footer {
     });
 
     const particles = [];
-    const colors = ['rgba(212,175,55,', 'rgba(250,222,232,', 'rgba(239,230,250,', 'rgba(253,232,216,'];
+    const colors = ['rgba(167,132,63,', 'rgba(122,31,50,', 'rgba(198,161,91,', 'rgba(240,221,180,'];
     for (let i = 0; i < 40; i++) {
       particles.push({
         x: Math.random() * w,
@@ -1571,7 +1586,7 @@ footer {
 
   // 4. PUSHPAVRISHTI / FLOWER SHOWER
   function spawnFlowerShower(amt = 35) {
-    const colors = ['#FADEE8', '#FDE8D8', '#EFE6FA', '#FFF0F5', '#DFB85C'];
+    const colors = ['#F3E6D4', '#F0DDB4', '#C6A15B', '#E7C8C4', '#7A1F32'];
     for (let i = 0; i < amt; i++) {
       const petal = document.createElement('div');
       const startX = Math.random() * window.innerWidth;
@@ -1604,7 +1619,7 @@ footer {
   if (showerBtn) showerBtn.addEventListener('click', () => spawnFlowerShower(45));
 
   // 5. COUNTDOWN TIMER
-  const targetDate = new Date('2026-02-14T19:00:00+05:30').getTime();
+  const targetDate = new Date('2027-01-24T13:00:00+05:30').getTime();
   const dEl = document.getElementById('daysVal');
   const hEl = document.getElementById('hoursVal');
   const mEl = document.getElementById('minsVal');
@@ -1628,9 +1643,9 @@ footer {
       const ics = [
         'BEGIN:VCALENDAR', 'VERSION:2.0',
         'BEGIN:VEVENT',
-        'SUMMARY:Neeraj & Somya Royal Wedding (Groom Side)',
-        'LOCATION:The Grand Palace Banquet, New Delhi',
-        'DTSTART:20260214T133000Z', 'DTEND:20260214T183000Z',
+        'SUMMARY:Neeraj Singh Negi & Somya Shukla Wedding (Groom Side)',
+        'LOCATION:Tulip Lawn, Hotel Deepali Regency, Sagar, Madhya Pradesh',
+        'DTSTART:20270124T073000Z', 'DTEND:20270124T173000Z',
         'END:VEVENT', 'END:VCALENDAR'
       ].join('\r\n');
       const blob = new Blob([ics], { type: 'text/calendar' });
@@ -1644,7 +1659,7 @@ footer {
   const copyBtn = document.getElementById('copyAddressBtn');
   if (copyBtn) {
     copyBtn.addEventListener('click', () => {
-      navigator.clipboard.writeText('The Grand Palace Banquet & Lawns, Near Lotus Temple, Sector 12, New Delhi — 110044')
+      navigator.clipboard.writeText('Tulip Lawn, Hotel Deepali Regency, Sagar, Madhya Pradesh')
         .then(() => {
           const old = copyBtn.textContent;
           copyBtn.textContent = '✓ Address Copied!';
