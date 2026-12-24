@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Neeraj &amp; Somya · Groom's Invitation</title>
+<meta name="theme-color" content="#6E4C96">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F4ECFA;
+  --paper: #FFFCFF;
+  --ink: #4A3566;
+  --ink-soft: #7A6496;
+  --copper: #7A3E96;
+  --gold: #C6A15B;
+  --script: "Pinyon Script", cursive;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --caps: "Cinzel", Georgia, serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  min-height: 100svh;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.6;
+  background: #F7F1FC;
+}
+body.locked { overflow: hidden; height: 100svh; }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 244, 210, 0.7) 1px, transparent 1.3px);
+  background-size: 26px 26px;
+  opacity: 0.35;
+  z-index: 0;
+}
+.petals { position: fixed; inset: 0; pointer-events: none; z-index: 40; overflow: hidden; }
+.petal {
+  position: absolute;
+  top: -24px;
+  width: 11px;
+  height: 16px;
+  border-radius: 80% 0 80% 0;
+  background: #F4C6DA;
+  opacity: 0.8;
+  animation: fall linear infinite;
+}
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(240deg); opacity: 0.15; }
+}
+.column {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin: 0 auto;
+  min-height: 100svh;
+  background: #F4ECF8;
+}
+
+#gate {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  justify-content: center;
+  background: #DCD0DE;
+}
+#gate::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(176, 146, 92, 0.55) 0.7px, transparent 1px);
+  background-size: 24px 24px;
+  opacity: 0.35;
+}
+#gate.open { visibility: hidden; pointer-events: none; }
+.gate-card {
+  width: 100%;
+  height: 100svh;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #DCD0DE;
+}
+.door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  overflow: hidden;
+  background: #DCD0DE;
+  transition: transform 1.2s cubic-bezier(.77, 0, .18, 1);
+}
+.door.left { left: 0; }
+.door.right { right: 0; }
+.door-art {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 200%;
+  background: #DCD0DE url("art/cover-seal.jpg") center / auto 100% no-repeat;
+}
+.door.left .door-art { left: 0; }
+.door.right .door-art { right: 0; }
+@media (min-aspect-ratio: 1/1) {
+  .door-art {
+    background-image: url("art/cover-seal-wide.jpg");
+    background-size: cover;
+    background-position: center;
+  }
+}
+.seam {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  width: 1.5px;
+  background: linear-gradient(180deg, transparent, #E8D48A 8%, #C6A15B 50%, #E8D48A 92%, transparent);
+}
+.door.left .seam { right: 0; }
+.door.right .seam { left: 0; }
+.pearl {
+  position: absolute;
+  z-index: 2;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff, #F6E7C2 55%, #D7B56A);
+  box-shadow: 0 1px 2px rgba(80, 40, 110, 0.25);
+}
+.door.left .pearl { right: -4px; }
+.door.right .pearl { left: -4px; }
+.pearl.a { top: 15%; }
+.pearl.b { bottom: 16%; }
+#gate.opening .door.left { transform: translateX(-101%); }
+#gate.opening .door.right { transform: translateX(101%); }
+.flare {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 7%;
+  bottom: 7%;
+  width: 2px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(180deg, transparent, rgba(255, 236, 186, 0.95) 18%, #fff 50%, rgba(255, 236, 186, 0.95) 82%, transparent);
+}
+#gate.opening .flare { animation: burst 1.15s ease forwards; }
+@keyframes burst {
+  0% { opacity: 0; width: 2px; }
+  24% { opacity: 1; width: 34px; box-shadow: 0 0 48px 18px rgba(255, 214, 120, 0.9); }
+  100% { opacity: 0; width: 170px; box-shadow: 0 0 80px 24px rgba(255, 214, 120, 0); }
+}
+.gate-copy {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+}
+#gate.opening .gate-copy { animation: sealAway 0.72s ease forwards; }
+@keyframes sealAway {
+  28% { opacity: 1; transform: scale(1.04); }
+  100% { opacity: 0; transform: scale(1.1); }
+}
+.seal {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  color: transparent;
+}
+.seal:hover { background: transparent; }
+
+.garland {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 -32vw;
+}
+.invite {
+  position: relative;
+  min-height: 100svh;
+  padding: 0 0 48px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  overflow: hidden;
+  background: #EBE0F1;
+}
+.invite-copy { position: relative; z-index: 1; padding: 4px 28px 0; }
+.side-bloom {
+  position: absolute;
+  width: min(26vw, 300px);
+  height: min(26vw, 300px);
+  object-fit: cover;
+  pointer-events: none;
+  opacity: 0.92;
+  z-index: 0;
+}
+.side-bloom.left {
+  left: -18px;
+  bottom: -24px;
+  transform: scaleY(-1);
+  -webkit-mask-image: radial-gradient(circle at 18% 18%, #000 40%, transparent 72%);
+  mask-image: radial-gradient(circle at 18% 18%, #000 40%, transparent 72%);
+}
+.side-bloom.right {
+  right: -18px;
+  top: 18px;
+  transform: scaleX(-1);
+  -webkit-mask-image: radial-gradient(circle at 18% 18%, #000 40%, transparent 72%);
+  mask-image: radial-gradient(circle at 18% 18%, #000 40%, transparent 72%);
+}
+.mantra {
+  font-family: var(--serif);
+  font-size: 20px;
+  color: var(--copper);
+  margin: 0 0 10px;
+}
+.kicker {
+  font-family: var(--caps);
+  font-size: 11px;
+  letter-spacing: 0.26em;
+  color: var(--ink-soft);
+  margin: 0 0 14px;
+}
+.lede {
+  font-family: var(--caps);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  line-height: 1.9;
+  color: var(--ink);
+  max-width: 340px;
+  margin: 0 auto 8px;
+}
+.flourish {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--gold);
+  margin: 14px 0 6px;
+  font-size: 13px;
+}
+.flourish::before, .flourish::after {
+  content: "";
+  width: 54px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.name {
+  font-family: var(--script);
+  font-size: clamp(64px, 7vw, 92px);
+  line-height: 1.02;
+  color: var(--copper);
+  margin: 6px 0 2px;
+}
+.parents {
+  font-family: var(--caps);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  max-width: 300px;
+  margin: 0 auto 4px;
+}
+.with {
+  font-family: var(--caps);
+  letter-spacing: 0.42em;
+  font-size: 11px;
+  margin: 16px 0 2px;
+  color: var(--ink);
+}
+.blessing {
+  font-family: var(--caps);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  line-height: 1.9;
+  max-width: 320px;
+  margin: 18px auto 0;
+  color: var(--ink);
+}
+.scroll-cue {
+  margin: 26px 0 0;
+  font-family: var(--caps);
+  font-size: 10px;
+  letter-spacing: 0.32em;
+  color: var(--ink-soft);
+}
+.scroll-cue i {
+  display: block;
+  width: 1px;
+  height: 28px;
+  margin: 8px auto 0;
+  background: linear-gradient(var(--gold), transparent);
+}
+.eyebrow,
+.events-head .eyebrow {
+  position: relative;
+  margin: 0 0 4px;
+  font-family: var(--caps);
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  color: var(--ink-soft);
+}
+html.motion .rv {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.2, .7, .2, 1);
+}
+html.motion .rv.in { opacity: 1; transform: none; }
+
+.panel, .events-head { position: relative; padding: 72px 28px 64px; text-align: center; overflow: hidden; }
+.panel.save, .panel.close { background: #EFE4F7; }
+.panel.save::before, .panel.close::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 36px;
+  bottom: 36px;
+  width: min(86%, 560px);
+  transform: translateX(-50%);
+  background: #FFF9F4;
+  border: 1px solid #E4C98A;
+  border-radius: 28px;
+  box-shadow: 0 18px 40px rgba(90, 50, 120, 0.08);
+  pointer-events: none;
+}
+.panel.save > :not(.bloom), .panel.close > :not(.bloom) { position: relative; z-index: 1; }
+.bloom {
+  position: absolute;
+  z-index: 2;
+  width: 210px;
+  height: 210px;
+  object-fit: cover;
+  pointer-events: none;
+  opacity: 0.95;
+}
+.bloom.tl { top: -28px; left: -28px; -webkit-mask-image: radial-gradient(circle at 18% 18%, #000 36%, transparent 70%); mask-image: radial-gradient(circle at 18% 18%, #000 36%, transparent 70%); }
+.bloom.tr { top: -28px; right: -28px; transform: scaleX(-1); -webkit-mask-image: radial-gradient(circle at 18% 18%, #000 36%, transparent 70%); mask-image: radial-gradient(circle at 18% 18%, #000 36%, transparent 70%); }
+.bloom.bl { bottom: -36px; left: -28px; transform: scaleY(-1); -webkit-mask-image: radial-gradient(circle at 18% 18%, #000 36%, transparent 70%); mask-image: radial-gradient(circle at 18% 18%, #000 36%, transparent 70%); }
+.bloom.br { bottom: -36px; right: -28px; transform: scale(-1); -webkit-mask-image: radial-gradient(circle at 18% 18%, #000 36%, transparent 70%); mask-image: radial-gradient(circle at 18% 18%, #000 36%, transparent 70%); }
+.save h2, .events-head h2, .event h3, .close h2 {
+  position: relative;
+  font-family: var(--script);
+  font-weight: 400;
+  color: var(--copper);
+  margin: 0;
+}
+.save h2 { font-size: 62px; }
+.whisper {
+  position: relative;
+  font-family: var(--script);
+  font-size: 32px;
+  color: var(--copper);
+  line-height: 1.25;
+  margin: 18px 0 4px;
+}
+.count {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+.count div {
+  width: 86px;
+  background: #F7F1FC;
+  border-radius: 16px;
+  padding: 14px 0 12px;
+  border: 1px solid rgba(198, 161, 91, 0.55);
+  box-shadow: none;
+}
+.count b {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 34px;
+  line-height: 1;
+  color: var(--copper);
+}
+.count span {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--caps);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: var(--ink-soft);
+}
+.cal, .map {
+  position: relative;
+  display: inline-block;
+  margin-top: 18px;
+  padding: 10px 18px 9px;
+  background: #fff;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: var(--caps);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--ink);
+  text-decoration: none;
+}
+.cal:hover, .map:hover { background: #fff8ea; }
+
+.events-head { padding-bottom: 10px; background: #F4ECF8; }
+.events-head h2 { font-size: 54px; }
+.events-head p {
+  font-family: var(--script);
+  font-size: 36px;
+  color: var(--copper);
+  margin: 0;
+}
+.events {
+  position: relative;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 8px 18px 36px;
+  background: #F4ECF8;
+}
+.events::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 28px;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(198, 161, 91, 0.75) 12%, rgba(198, 161, 91, 0.75) 88%, transparent);
+}
+.event {
+  position: relative;
+  margin: 22px 0 0;
+  padding: 28px 26px 26px;
+  text-align: center;
+  background: #FFF9F4;
+  border-radius: 24px;
+  border: 1px solid #E4C98A;
+  box-shadow: 0 16px 34px rgba(90, 50, 120, 0.08);
+}
+.event h3 { font-size: 46px; margin-bottom: 4px; }
+.step {
+  margin: 0 0 2px;
+  font-family: var(--caps);
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  color: var(--gold);
+}
+.event .when, .event .where {
+  font-family: var(--caps);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  line-height: 1.75;
+  color: var(--ink);
+  margin: 8px 0 0;
+}
+.event .note {
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--ink-soft);
+  margin: 6px auto 0;
+  max-width: 320px;
+}
+.close { padding-bottom: 88px; }
+.close h2 { font-size: 52px; }
+.close p { position: relative; font-style: italic; color: var(--ink-soft); max-width: 320px; margin: 10px auto; }
+.rsvp {
+  position: relative;
+  font-family: var(--caps);
+  font-style: normal;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--ink);
+  margin-top: 16px;
+}
+
+@media (max-width: 520px) {
+  .garland { width: 100%; margin: 0 0 -6vw; }
+  .invite { padding-left: 22px; padding-right: 22px; }
+  .name { font-size: 62px; }
+  .count div { width: 66px; }
+  .save h2 { font-size: 52px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .petal { animation: none; display: none; }
+  .door { transition: none; }
+  .flare, .gate-copy { animation: none !important; }
+  html.motion .rv { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body class="locked">
+<div class="petals" id="petals" aria-hidden="true"></div>
+
+<div id="gate">
+  <div class="gate-card">
+    <div class="door left">
+      <div class="door-art"></div>
+    </div>
+    <div class="door right">
+      <div class="door-art"></div>
+    </div>
+    <div class="flare" aria-hidden="true"></div>
+    <div class="gate-copy">
+      <button class="seal" id="openBtn" type="button" aria-label="Tap to open"></button>
+    </div>
+  </div>
+</div>
+
+<main class="column">
+  <section class="invite">
+    <img class="garland" src="art/floral-garland.png" alt="">
+    <div class="invite-copy">
+      <p class="mantra">॥ श्री गणेशाय नमः ॥</p>
+      <p class="kicker">With the divine blessings<br>of our elders</p>
+      <div class="flourish">✦</div>
+      <p class="lede">The Negi family cordially invites you and your family to grace the auspicious wedding of our beloved son</p>
+      <h1 class="name">Neeraj</h1>
+      <p class="parents">Son of Late Shri Narendra Singh Negi<br>&amp; Smt. Anusuya Negi</p>
+      <p class="with">WITH</p>
+      <h2 class="name">Somya</h2>
+      <p class="parents">Daughter of Late Shri Anil Shukla<br>&amp; Smt. Ahilya Shukla</p>
+      <p class="blessing">Your presence will add warmth, blessings, and cherished memories to our celebrations.</p>
+      <div class="flourish">✦</div>
+      <p class="scroll-cue">Scroll<i></i></p>
+    </div>
+  </section>
+
+  <section class="panel save rv">
+    <img class="bloom tl" src="art/bloom-corner.jpg" alt="">
+    <img class="bloom tr" src="art/bloom-corner.jpg" alt="">
+    <p class="eyebrow">The celebration</p>
+    <h2>Save the Date</h2>
+    <div class="flourish">✦</div>
+    <p class="whisper">Counting down the moments<br>until the celebration begins</p>
+    <div class="count" aria-live="polite">
+      <div><b id="days">00</b><span>Days</span></div>
+      <div><b id="hours">00</b><span>Hours</span></div>
+      <div><b id="mins">00</b><span>Minutes</span></div>
+      <div><b id="secs">00</b><span>Seconds</span></div>
+    </div>
+    <p class="kicker" style="margin-top:22px;position:relative">Sunday · 24 January 2027 · 1:00 PM<br>Sagar, Madhya Pradesh</p>
+    <button class="cal" id="saveDate" type="button">Add to calendar</button>
+    <img class="bloom bl" src="art/bloom-corner.jpg" alt="">
+    <img class="bloom br" src="art/bloom-corner.jpg" alt="">
+  </section>
+
+  <section class="events-head rv">
+    <p class="eyebrow">The celebrations</p>
+    <h2>Wedding Events</h2>
+    <p>Timeline</p>
+    <div class="flourish">✦</div>
+  </section>
+
+  <div class="events">
+    <section class="event rv">
+      <p class="step">01</p>
+      <h3>Sangeet</h3>
+      <p class="note">An evening of music, dance, and celebration as both families come together.</p>
+      <p class="when">Saturday, 23 January 2027<br>6:00 PM onwards</p>
+      <p class="where">Tulip Lawn<br>Hotel Deepali Regency<br>Sagar, Madhya Pradesh</p>
+      <a class="map" href="https://www.google.com/maps/search/?api=1&query=Tulip%20Lawn%20Hotel%20Deepali%20Regency%20Sagar%20Madhya%20Pradesh" target="_blank" rel="noopener noreferrer">View on Map</a>
+    </section>
+    <section class="event rv">
+      <p class="step">02</p>
+      <h3>Wedding</h3>
+      <p class="note">Baraat, vedic hymns, and the sacred pheras around the holy fire.</p>
+      <p class="when">Sunday, 24 January 2027<br>1:00 PM onwards</p>
+      <p class="where">Tulip Lawn<br>Hotel Deepali Regency<br>Sagar, Madhya Pradesh</p>
+      <a class="map" href="https://www.google.com/maps/search/?api=1&query=Tulip%20Lawn%20Hotel%20Deepali%20Regency%20Sagar%20Madhya%20Pradesh" target="_blank" rel="noopener noreferrer">View on Map</a>
+    </section>
+    <section class="event rv">
+      <p class="step">03</p>
+      <h3>Reception</h3>
+      <p class="note">Dinner, blessings, and an evening of joy as a new journey begins.</p>
+      <p class="when">Sunday, 24 January 2027<br>7:00 PM onwards</p>
+      <p class="where">Tulip Lawn<br>Hotel Deepali Regency<br>Sagar, Madhya Pradesh</p>
+      <a class="map" href="https://www.google.com/maps/search/?api=1&query=Tulip%20Lawn%20Hotel%20Deepali%20Regency%20Sagar%20Madhya%20Pradesh" target="_blank" rel="noopener noreferrer">View on Map</a>
+    </section>
+  </div>
+
+  <section class="panel close rv">
+    <img class="bloom tl" src="art/bloom-corner.jpg" alt="">
+    <img class="bloom tr" src="art/bloom-corner.jpg" alt="">
+    <h2>With love</h2>
+    <div class="flourish">✦</div>
+    <p>We await the honour of your presence and your blessings.</p>
+    <p class="rsvp">R.S.V.P. · Smt. Anusuya Negi<br>The Negi Family</p>
+    <img class="bloom bl" src="art/bloom-corner.jpg" alt="">
+    <img class="bloom br" src="art/bloom-corner.jpg" alt="">
+  </section>
+</main>
+
+<script>
+(function () {
+  var gate = document.getElementById('gate');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce) document.documentElement.classList.add('motion');
+
+  function revealInside() {
+    document.body.classList.remove('locked');
+    var items = document.querySelectorAll('.rv');
+    if (reduce || !('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('in'); });
+    } else {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        });
+      }, { threshold: 0.16, rootMargin: '0px 0px -8% 0px' });
+      items.forEach(function (el) { io.observe(el); });
+    }
+  }
+
+  document.getElementById('openBtn').addEventListener('click', function () {
+    if (gate.classList.contains('opening')) return;
+    gate.classList.add('opening');
+    setTimeout(function () {
+      gate.classList.add('open');
+      revealInside();
+    }, reduce ? 0 : 1150);
+  });
+
+  var box = document.getElementById('petals');
+  for (var i = 0; i < 8; i++) {
+    var p = document.createElement('span');
+    p.className = 'petal';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDuration = (8 + Math.random() * 9) + 's';
+    p.style.animationDelay = (-Math.random() * 12) + 's';
+    p.style.background = ['#F7D5E4', '#FFFFFF', '#E892B8', '#F8E7A0'][i % 4];
+    p.style.transform = 'rotate(' + (Math.random() * 40) + 'deg)';
+    box.appendChild(p);
+  }
+
+  var target = new Date('2027-01-24T13:00:00+05:30').getTime();
+  var els = {
+    days: document.getElementById('days'),
+    hours: document.getElementById('hours'),
+    mins: document.getElementById('mins'),
+    secs: document.getElementById('secs')
+  };
+  function tick() {
+    var diff = Math.max(0, target - Date.now());
+    els.days.textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+    els.hours.textContent = String(Math.floor(diff / 3600000) % 24).padStart(2, '0');
+    els.mins.textContent = String(Math.floor(diff / 60000) % 60).padStart(2, '0');
+    els.secs.textContent = String(Math.floor(diff / 1000) % 60).padStart(2, '0');
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  document.getElementById('saveDate').addEventListener('click', function () {
+    var ics = [
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'BEGIN:VEVENT',
+      'SUMMARY:Neeraj Singh Negi & Somya Shukla Wedding',
+      'LOCATION:Tulip Lawn, Hotel Deepali Regency, Sagar, Madhya Pradesh',
+      'DTSTART:20270124T073000Z', 'DTEND:20270124T173000Z',
+      'END:VEVENT', 'END:VCALENDAR'
+    ].join('\r\n');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+    a.download = 'Neeraj-Somya-Wedding.ics';
+    a.click();
+  });
+})();
+</script>
+</body>
+</html>
